@@ -13,19 +13,19 @@
 - id: software
   label: software
   # NOLAN: rewrite
-  text: "Software engineer I at BAE Systems since [START MONTH YYYY]. Before that, CS at BU."
+  text: "Software engineer I at BAE Systems. Before that, CS at Boston U."
   thumb: interests/software.jpg
-  thumbAlt: "[DESCRIBE THE PHOTO]"
+  thumbAlt: "Image of a yaml file being edited"
 
 - id: hiking
   label: hiking + fitness
   # NOLAN: rewrite
-  text: "Mostly New Hampshire trails, usually with a friend from work. I lift [N]× a week."
+  text: "Mostly New Hampshire trails, usually with a friend from work. I lift 3-4x a week."
 
 - id: guitar
   label: guitar
   # NOLAN: rewrite
-  text: "Learning Superstition by Stevie Wonder."
+  text: "Self taught! I don't know music theory, learning Superstition by Stevie Wonder."
 
 - id: fragrance
   label: fragrance

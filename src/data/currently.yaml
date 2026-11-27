@@ -2,8 +2,7 @@
 # Change any line, then set `updated` to today's date.
 # `note` is optional; it shows after an em dash in grey.
 
-updated: 2026-11-12
-wearing: { value: "Amouage Reflection Man", note: "for the office" }
+updated: 2026-11-27
 learning: { value: "Superstition, Stevie Wonder", note: "on guitar" }
 reading: { value: "The Midnight Library", note: "Matt Haig" }
-building: { value: "this site", note: "" }
+building: { value: "figuring it out...", note: "" }

@@ -6,18 +6,18 @@ description: "Nolan Ngim is a software engineer in New Hampshire."
 
 # NOLAN: rewrite
 # The paragraph at the top of the home page.
-intro: "I'm Nolan. I'm a software engineer in New Hampshire. Outside of work: hiking, lifting, guitar, reading. Boring? That's the point!"
+intro: "I'm Nolan. I'm a software engineer in New Hampshire. Outside of work: lifting, hiking, guitar, reading. Boring? That's the point!"
 
 # The small mono line under the intro.
-school: "boston university · computer science"
+school: "@ BAE Systems"
 
 # The small photo next to the intro (160×200 on the page; use a portrait-shaped photo).
 # The file lives in src/content/photos/.
 portrait:
   file: portrait.jpg
-  alt: "[DESCRIBE THE PORTRAIT]"
-  place: "[PLACE]"
-  date: "[YYYY-MM]"        # e.g. 2026-09
+  alt: "Portrait of Nolan in front of the New York City Skyline"
+  place: "Queens, New York"
+  date: "[2026-02]"        # e.g. 2026-09
 
 # NOLAN: rewrite
 # The short line next to the count on /photos: "8 photos · trips, family, trails".
@@ -25,11 +25,11 @@ photosBlurb: "trips, family, trails"
 
 # Footer links. Leave alltrails as "" to hide it.
 links:
-  email: "[EMAIL]"
-  github: "[GITHUB_PROFILE_URL]"
-  linkedin: "[LINKEDIN_URL]"
-  alltrails: "[ALLTRAILS_OR_STRAVA_PROFILE_URL]"
-  medium: "[MEDIUM_URL]"
+  email: "hello@chanrithya.com"
+  github: "https://github.com/nclan1"
+  linkedin: "https://www.linkedin.com/in/cnnolan/"
+  alltrails: "https://www.alltrails.com/members/nolan-ngim?sh=ixxagu"
+  medium: "missing..."
 
 # Cloudflare Web Analytics token (see README → "Turn on Web Analytics").
 # The beacon script is only added to the pages once this is a real token.

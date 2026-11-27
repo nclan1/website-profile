@@ -9,19 +9,19 @@
 #   photo: hikes/file.jpg   # optional, in src/content/photos/ (not shown on the site yet)
 
 # SAMPLE entries so the table shows up. Replace them with your real hikes.
-- trail: "[TRAIL NAME]"
+- trail: "Ted's Trail to Carolyn's Trail Loop"
+  date: 2026-11-14
+  miles: 5.2
+  elevationFt: 1339
+- trail: "Mount Major via Brook and Main Trail Loop"
+  date: 2026-11-08
+  miles: 4.1
+  elevationFt: 1158
+- trail: "Gap Mountain North Trail"
+  date: 2026-11-01
+  miles: 2.9
+  elevationFt: 669
+- trail: "Artist Bluff Trail"
   date: 2026-10-18
-  miles: 6.4
-  elevationFt: 2100
-- trail: "[TRAIL NAME]"
-  date: 2026-10-04
-  miles: 4.8
-  elevationFt: 1500
-- trail: "[TRAIL NAME]"
-  date: 2026-09-20
-  miles: 8.2
-  elevationFt: 3200
-- trail: "[TRAIL NAME]"
-  date: 2026-08-30
-  miles: 5.1
-  elevationFt: 1700
+  miles: 1.5
+  elevationFt: 479

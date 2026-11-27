@@ -56,7 +56,6 @@ const currently = defineCollection({
   loader: yamlFile('currently'),
   schema: z.strictObject({
     updated: day,
-    wearing: line,
     learning: line,
     reading: line,
     building: line,

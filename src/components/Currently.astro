@@ -2,7 +2,7 @@
 import { getEntry } from 'astro:content';
 import { dateLabel } from '../lib/content';
 const data = (await getEntry('currently', 'currently'))!.data;
-const keys = ['wearing', 'learning', 'reading', 'building'] as const;
+const keys = ['learning', 'reading', 'building'] as const;
 ---
 <section class="section split reveal" style="--order: 1" aria-labelledby="currently-label">
   <h2 id="currently-label" class="mono"><span class="dot" aria-hidden="true"></span>currently</h2>

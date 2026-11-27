@@ -4,15 +4,15 @@ All bracketed values below are intentionally visible placeholders. Replace them 
 
 ## Bracketed fields
 
-- [ ] `src/data/site.yaml` → `portrait.alt`: `[DESCRIBE THE PORTRAIT]`.
-- [ ] Same file → `portrait.place`: `[PLACE]`; `portrait.date`: `[YYYY-MM]`.
-- [ ] Same file → `links.email`: `[EMAIL]`.
-- [ ] Same file → `links.github`: `[GITHUB_PROFILE_URL]`.
-- [ ] Same file → `links.linkedin`: `[LINKEDIN_URL]`.
-- [ ] Same file → `links.alltrails`: `[ALLTRAILS_OR_STRAVA_PROFILE_URL]`, or `""` to hide it.
-- [ ] Same file → `links.medium`: `[MEDIUM_URL]`.
-- [ ] Same file → `analyticsToken`: `[CF_ANALYTICS_TOKEN]`, or leave it unfilled/empty to keep analytics off. This is a public site token, not an API key.
-- [ ] `src/data/currently.yaml` → `reading.value`: `[BOOK TITLE]`; `reading.note`: `[AUTHOR]`.
+- [x] `src/data/site.yaml` → `portrait.alt`: `[DESCRIBE THE PORTRAIT]`.
+- [x] Same file → `portrait.place`: `[PLACE]`; `portrait.date`: `[YYYY-MM]`.
+- [x] Same file → `links.email`: `[EMAIL]`.
+- [x] Same file → `links.github`: `[GITHUB_PROFILE_URL]`.
+- [x] Same file → `links.linkedin`: `[LINKEDIN_URL]`.
+- [x] Same file → `links.alltrails`: `[ALLTRAILS_OR_STRAVA_PROFILE_URL]`, or `""` to hide it.
+- [x] Same file → `links.medium`: `[MEDIUM_URL]`.
+- [x] Same file → `analyticsToken`: `[CF_ANALYTICS_TOKEN]`, or leave it unfilled/empty to keep analytics off. This is a public site token, not an API key.
+- [x] `src/data/currently.yaml` → `reading.value`: `[BOOK TITLE]`; `reading.note`: `[AUTHOR]`.
 - [ ] `src/data/interests.yaml` → software `text`: `[START MONTH YYYY]`; `thumbAlt`: `[DESCRIBE THE PHOTO]`.
 - [ ] Same file → hiking `text`: `[N]` workouts per week.
 - [ ] Same file → fragrance `thumbAlt`: `[DESCRIBE THE PHOTO]`.
