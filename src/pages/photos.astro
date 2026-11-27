@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { photos, image, site, dateLabel } from '../lib/content';
+---
+<Base title="Photos" narrow>
+  <div class="page-heading reveal"><h1>Photos</h1><p class="mono muted">{photos.length} photos · {site.photosBlurb}</p></div>
+  <div class="photo-list">
+    {photos.map((photo, i) => <figure class:list={['gallery-photo', { vertical: image(photo.file).height > image(photo.file).width }]}>
+      <Photo file={photo.file} alt={photo.alt} width={image(photo.file).height > image(photo.file).width ? 548 : 760} eager={i === 0}
+        sizes={image(photo.file).height > image(photo.file).width ? '(max-width: 600px) calc((100vw - 40px) * .72), 548px' : '(max-width: 600px) calc(100vw - 40px), 760px'} />
+      <figcaption><span class="meta muted">{String(i + 1).padStart(2, '0')} — {photo.place} · {dateLabel(photo.date)}</span>
+        {photo.note && <p>{photo.note}</p>}
+      </figcaption>
+    </figure>)}
+  </div>
+  <p class="back-home mono"><a href="/">← home</a></p>
+</Base>
+<script is:inline>
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.remove('awaiting-view'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.gallery-photo').forEach(photo => {
+      if (photo.getBoundingClientRect().top > innerHeight) photo.classList.add('awaiting-view');
+      observer.observe(photo);
+    });
+  })();
+</script>

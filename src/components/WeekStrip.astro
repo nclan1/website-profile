@@ -1,0 +1,54 @@
+---
+import { getEntry } from 'astro:content';
+import { nyDay } from '../lib/content';
+const dates = (await getEntry('workouts', 'workouts'))!.data;
+const today = Date.parse(nyDay());
+const recent = [...new Set(dates)].filter(date => {
+  const age = (today - Date.parse(date)) / 86400000;
+  return age >= 0 && age < 21;
+});
+---
+<div id="week-strip" class="week-strip" hidden>
+  <p class="mono muted">this week</p>
+  <ul class="week-days" aria-label="Workout days this week">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) =>
+    <li style={`--day: ${i}`}><span class="week-square" aria-hidden="true"></span><span class="day-letter" aria-hidden="true">{day}</span><span class="sr-only"></span></li>
+  )}</ul>
+</div>
+<script id="workout-dates" type="application/json" set:html={JSON.stringify(recent)} />
+<script is:inline>
+  (() => {
+    const strip = document.querySelector('#week-strip');
+    const dates = new Set(JSON.parse(document.querySelector('#workout-dates').textContent));
+    const format = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+    const dayMs = 86400000;
+    let observer;
+    const render = () => {
+      // UTC arithmetic on NY calendar dates avoids 23/25-hour DST days.
+      const today = Date.parse(format.format(new Date()));
+      const fresh = [...dates].some(date => {
+        const age = (today - Date.parse(date)) / dayMs;
+        return age >= 0 && age < 14;
+      });
+      strip.hidden = !fresh;
+      if (!fresh) return;
+      const monday = today - ((new Date(today).getUTCDay() + 6) % 7) * dayMs;
+      strip.querySelectorAll('li').forEach((cell, index) => {
+        const date = new Date(monday + index * dayMs).toISOString().slice(0, 10);
+        const trained = Date.parse(date) <= today && dates.has(date);
+        cell.classList.toggle('trained', trained);
+        cell.querySelector('.sr-only').textContent = `${date}: ${trained ? 'trained' : 'no workout logged'}`;
+      });
+    };
+    render();
+    const show = () => strip.classList.add('in-view');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) { show(); observer.disconnect(); }
+      });
+      observer.observe(strip);
+    } else show();
+    // Recheck open tabs after midnight or sleep as well as on each page load.
+    setInterval(render, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+  })();
+</script>

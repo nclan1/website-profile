@@ -1,0 +1,40 @@
+---
+import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { image, dateLabel } from '../lib/content';
+import Photo from './Photo.astro';
+import Hikes from './Hikes.astro';
+import WeekStrip from './WeekStrip.astro';
+const interests = (await getEntry('interests', 'interests'))!.data;
+const guitar = (await getEntry('guitar', 'guitar'))!.data;
+const poster = guitar.clip ? await getImage({ src: image(guitar.photo), width: 400, height: 260, format: 'webp' }) : null;
+---
+<section class="section interests reveal" style="--order: 2" aria-labelledby="interests-label">
+  <h2 class="mono" id="interests-label">things I'm into</h2>
+  {interests.map((interest, i) => <section class:list={['interest', { 'no-thumb': interest.id === 'hiking' }]} aria-labelledby={`interest-${interest.id}`}>
+    <h3 id={`interest-${interest.id}`} class="mono muted">{String(i + 1).padStart(2, '0')} — {interest.label}</h3>
+    <div class="interest-copy">
+      <p>{interest.text}</p>
+      {interest.id === 'hiking' && <><Hikes /><WeekStrip /></>}
+      {interest.id === 'guitar' && <>
+        <ul class="guitar-steps mono" aria-label={`${guitar.song} by ${guitar.artist}: progress`}>
+          {guitar.steps.map(step => <li class:list={{ done: step.done }}>
+            <span class="step-square" aria-hidden="true"></span>{step.label}
+            <span class="sr-only"> — {step.done ? 'done' : 'in progress'}</span>
+          </li>)}
+        </ul>
+        <p class="meta muted">since {dateLabel(guitar.since)}</p>
+      </>}
+      {interest.links.length > 0 && <div class="interest-links mono">{interest.links.map(link =>
+        <a href={link.href} rel="noopener">{link.label}</a>
+      )}</div>}
+      {interest.status && <p class="mono muted status">{interest.status}</p>}
+      {interest.after && <p class="muted after">{interest.after}</p>}
+    </div>
+    {interest.id === 'guitar'
+      ? <div class="interest-media">{guitar.clip
+        ? <video controls muted playsinline preload="none" poster={poster!.src} width="200" height="130" aria-label={`${guitar.song} on guitar`} src={guitar.clip}></video>
+        : <Photo file={guitar.photo} alt={guitar.photoAlt} width={200} height={130} sizes="200px" />}</div>
+      : interest.thumb && <div class="interest-media"><Photo file={interest.thumb} alt={interest.thumbAlt!} width={200} height={130} sizes="200px" /></div>}
+  </section>)}
+</section>

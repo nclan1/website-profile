@@ -1,0 +1,36 @@
+# Site-wide text and links.
+
+# NOLAN: rewrite
+# One plain sentence for search results and link previews.
+description: "Nolan Ngim is a software engineer in New Hampshire."
+
+# NOLAN: rewrite
+# The paragraph at the top of the home page.
+intro: "I'm Nolan. I'm a software engineer in New Hampshire. Outside of work: hiking, lifting, guitar, fragrance."
+
+# The small mono line under the intro.
+school: "boston university · computer science"
+
+# The small photo next to the intro (160×200 on the page; use a portrait-shaped photo).
+# The file lives in src/content/photos/.
+portrait:
+  file: portrait.jpg
+  alt: "[DESCRIBE THE PORTRAIT]"
+  place: "[PLACE]"
+  date: "[YYYY-MM]"        # e.g. 2026-09
+
+# NOLAN: rewrite
+# The short line next to the count on /photos: "8 photos · trips, family, trails".
+photosBlurb: "trips, family, trails"
+
+# Footer links. Leave alltrails as "" to hide it.
+links:
+  email: "[EMAIL]"
+  github: "[GITHUB_PROFILE_URL]"
+  linkedin: "[LINKEDIN_URL]"
+  alltrails: "[ALLTRAILS_OR_STRAVA_PROFILE_URL]"
+  medium: "[MEDIUM_URL]"
+
+# Cloudflare Web Analytics token (see README → "Turn on Web Analytics").
+# The beacon script is only added to the pages once this is a real token.
+analyticsToken: "[CF_ANALYTICS_TOKEN]"

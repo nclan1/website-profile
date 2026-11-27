@@ -1,0 +1,8 @@
+# Days I trained, one yyyy-mm-dd per line, any order. Add today with a new line: - 2026-11-13
+# Only the last 21 days are sent to the browser. The "this week" strip hides itself
+# when there's nothing in the last 14 days.
+# Keep this shape (a plain list of dates): a later automation will append to it.
+
+# SAMPLE entries. Replace with real days.
+- 2026-11-10
+- 2026-11-11

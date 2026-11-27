@@ -1,0 +1,59 @@
+# Photos on /photos, top to bottom. Image files live in src/content/photos/.
+#
+# - file: photos/lake.jpg   # path inside src/content/photos/
+#   alt: "..."              # REQUIRED: what's in the photo, for screen readers. Build fails without it.
+#   place: "Franconia Ridge"
+#   date: 2026-09           # yyyy-mm
+#   note: ""                # optional one line under the caption
+#   featured: true          # the first 3 featured photos show on the home page
+#
+# Every entry below is a grey placeholder. Replace file, alt, place and date.
+
+- file: photos/01.jpg
+  alt: "[REQUIRED: describe the photo]"
+  place: "[PLACE]"
+  date: "[YYYY-MM]"
+  note: ""
+  featured: true
+- file: photos/02.jpg
+  alt: "[REQUIRED: describe the photo]"
+  place: "[PLACE]"
+  date: "[YYYY-MM]"
+  note: ""
+  featured: false
+- file: photos/03.jpg
+  alt: "[REQUIRED: describe the photo]"
+  place: "[PLACE]"
+  date: "[YYYY-MM]"
+  note: ""
+  featured: true
+- file: photos/04.jpg
+  alt: "[REQUIRED: describe the photo]"
+  place: "[PLACE]"
+  date: "[YYYY-MM]"
+  note: ""
+  featured: true
+- file: photos/05.jpg
+  alt: "[REQUIRED: describe the photo]"
+  place: "[PLACE]"
+  date: "[YYYY-MM]"
+  note: ""
+  featured: false
+- file: photos/06.jpg
+  alt: "[REQUIRED: describe the photo]"
+  place: "[PLACE]"
+  date: "[YYYY-MM]"
+  note: ""
+  featured: false
+- file: photos/07.jpg
+  alt: "[REQUIRED: describe the photo]"
+  place: "[PLACE]"
+  date: "[YYYY-MM]"
+  note: ""
+  featured: false
+- file: photos/08.jpg
+  alt: "[REQUIRED: describe the photo]"
+  place: "[PLACE]"
+  date: "[YYYY-MM]"
+  note: ""
+  featured: false

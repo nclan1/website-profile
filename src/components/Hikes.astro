@@ -1,0 +1,23 @@
+---
+import { getEntry } from 'astro:content';
+import { dateLabel, nyDay } from '../lib/content';
+const hikes = (await getEntry('hikes', 'hikes'))!.data;
+const recent = [...hikes].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const year = nyDay().slice(0, 4);
+const yearly = hikes.filter(hike => hike.date.startsWith(year));
+const miles = yearly.reduce((sum, hike) => sum + hike.miles, 0);
+const elevation = yearly.reduce((sum, hike) => sum + hike.elevationFt, 0);
+const number = (value: number) => value.toLocaleString('en-US', { maximumFractionDigits: 1 });
+---
+<div class="hikes mono">
+  <table>
+    <caption class="muted">recent hikes</caption>
+    <thead><tr><th scope="col">trail</th><th scope="col">date</th><th scope="col">miles</th><th scope="col">gain</th></tr></thead>
+    <tbody>{recent.map(hike => <tr>
+      <th scope="row">{hike.trail}</th>
+      <td><time datetime={hike.date}>{dateLabel(hike.date, true)}</time></td>
+      <td>{number(hike.miles)}</td><td>{number(hike.elevationFt)} ft</td>
+    </tr>)}</tbody>
+  </table>
+  <p class="meta muted hike-total">{year} — {yearly.length} hikes · {number(miles)} mi · {number(elevation)} ft</p>
+</div>

@@ -1,0 +1,21 @@
+---
+import { Picture } from 'astro:assets';
+import { image } from '../lib/content';
+interface Props {
+  file: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { file, alt, width, height, sizes = '(max-width: 600px) calc(100vw - 40px), 760px', eager = false, class: className } = Astro.props;
+const source = image(file);
+const w = width ?? source.width;
+const h = height ?? Math.round(w * source.height / source.width);
+---
+<Picture src={source} alt={alt} width={w} height={h}
+  widths={[w, Math.min(w * 2, source.width)]} sizes={sizes}
+  formats={['avif']} fallbackFormat="webp" fit="cover"
+  loading={eager ? 'eager' : 'lazy'} decoding="async" class={className} />

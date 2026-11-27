@@ -1,0 +1,74 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/content';
+import inter from '@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2?url';
+import mono from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+import '../styles/base.css';
+interface Props { title?: string; description?: string; narrow?: boolean; noindex?: boolean }
+const { title, description = site.description, narrow = false, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} — Nolan Ngim` : 'Nolan Ngim';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        let chosen = saved === 'light' || saved === 'dark';
+        const apply = theme => {
+          document.documentElement.dataset.theme = theme;
+          document.querySelectorAll('[data-theme-choice]').forEach(button =>
+            button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
+        };
+        apply(chosen ? saved : system.matches ? 'dark' : 'light');
+        system.addEventListener('change', () => { if (!chosen) apply(system.matches ? 'dark' : 'light'); });
+        document.addEventListener('DOMContentLoaded', () => {
+          document.querySelector('.theme').hidden = false;
+          apply(document.documentElement.dataset.theme);
+          document.querySelectorAll('[data-theme-choice]').forEach(button => {
+            button.addEventListener('click', () => {
+              chosen = true;
+              apply(button.dataset.themeChoice);
+              try { localStorage.setItem('theme', button.dataset.themeChoice); } catch {}
+            });
+          });
+        });
+      })();
+    </script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nolan Ngim — software engineer · new hampshire" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap.xml" />
+  </head>
+  <body>
+    <a class="skip mono" href="#main">skip to content</a>
+    <div class="container">
+      <Header />
+      <main id="main" tabindex="-1" class:list={{ narrow }}><slot /></main>
+      <Footer />
+    </div>
+    {/^[a-f0-9]{32}$/i.test(site.analyticsToken) && <script is:inline type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>}
+  </body>
+</html>

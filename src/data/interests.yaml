@@ -1,0 +1,41 @@
+# The "things I'm into" rows on the home page, in order (numbered 01, 02, … automatically).
+#
+#   id        don't change: the hiking and guitar rows add their extra blocks by id
+#   label     the mono label after the number
+#   text      the paragraph
+#   thumb     optional image in src/content/photos/ (shown 200×130, cropped to fill)
+#   thumbAlt  alt text, required when thumb is set
+#   links / status / after   optional extra lines (used by fragrance)
+#
+# The hiking row shows recent hikes (hikes.yaml) and the week strip (workouts.yaml).
+# The guitar row's picture and progress come from guitar.yaml.
+
+- id: software
+  label: software
+  # NOLAN: rewrite
+  text: "Software engineer I at BAE Systems since [START MONTH YYYY]. Before that, CS at BU."
+  thumb: interests/software.jpg
+  thumbAlt: "[DESCRIBE THE PHOTO]"
+
+- id: hiking
+  label: hiking + fitness
+  # NOLAN: rewrite
+  text: "Mostly New Hampshire trails, usually with a friend from work. I lift [N]× a week."
+
+- id: guitar
+  label: guitar
+  # NOLAN: rewrite
+  text: "Learning Superstition by Stevie Wonder."
+
+- id: fragrance
+  label: fragrance
+  # NOLAN: rewrite
+  text: "I buy decants off r/fragranceswap and try things until something sticks. Searching that sub was tedious, so I built FragAggra: it pulls the listings into one place, grouped by fragrance, with prices and seller links."
+  thumb: interests/fragrance.jpg
+  thumbAlt: "[DESCRIBE THE PHOTO]"
+  links:
+    - { label: "fragaggra.chanrithya.com ↗", href: "https://fragaggra.chanrithya.com/" }
+    - { label: "source ↗", href: "https://github.com/nclan1/frag-aggra" }
+  status: "still running · not maintained"
+  # NOLAN: rewrite
+  after: "Clothes too, a bit. Less now that I dress for an office."

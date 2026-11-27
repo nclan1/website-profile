@@ -1,0 +1,15 @@
+---
+import { site, nyDay } from '../lib/content';
+const links = [
+  ['email', site.links.email, true], ['github', site.links.github], ['linkedin', site.links.linkedin],
+  ['alltrails', site.links.alltrails], ['older writing (college) → medium', site.links.medium],
+] as const;
+---
+<footer class="footer mono">
+  <div class="footer-links">{links.filter(([, href]) => href).map(([label, href, email]) =>
+    href.includes('[')
+      ? <span class="muted pending-link">{label} <span class="meta">{href}</span></span>
+      : <a class:list={{ muted: label.startsWith('older') }} href={email ? `mailto:${href}` : href} rel={email ? undefined : 'noopener'}>{label}</a>
+  )}</div>
+  <span class="muted copyright">© {nyDay().slice(0, 4)} nolan ngim</span>
+</footer>

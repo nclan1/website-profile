@@ -1,0 +1,30 @@
+---
+import { posts } from '../lib/content';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [{ label: 'home', href: '/' }, { label: 'photos', href: '/photos' },
+  ...(posts.length ? [{ label: 'writing', href: '/writing' }] : [])];
+const time = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+---
+<header class="header mono">
+  <a class="name" href="/">NOLAN NGIM</a>
+  <nav aria-label="Main"><ul>{nav.map(({ label, href }) => <li>
+    <a href={href} aria-current={(href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined}>{label}</a>
+  </li>)}</ul></nav>
+  <div class="clock muted">new hampshire<span id="clock" hidden> · <span>{time.format(new Date()).toLowerCase()}</span></span></div>
+  <div class="theme" role="group" aria-label="Color theme" hidden>
+    <button type="button" data-theme-choice="light" aria-pressed="false">light</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">dark</button>
+  </div>
+</header>
+<script is:inline>
+  (() => {
+    const clock = document.querySelector('#clock');
+    const format = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit',
+    });
+    const tick = () => { clock.lastElementChild.textContent = format.format(new Date()).toLowerCase(); };
+    tick(); clock.hidden = false;
+    setInterval(tick, 20000);
+  })();
+</script>

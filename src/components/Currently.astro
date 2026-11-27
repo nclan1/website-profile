@@ -1,0 +1,16 @@
+---
+import { getEntry } from 'astro:content';
+import { dateLabel } from '../lib/content';
+const data = (await getEntry('currently', 'currently'))!.data;
+const keys = ['wearing', 'learning', 'reading', 'building'] as const;
+---
+<section class="section split reveal" style="--order: 1" aria-labelledby="currently-label">
+  <h2 id="currently-label" class="mono"><span class="dot" aria-hidden="true"></span>currently</h2>
+  <div>
+    <dl class="currently">{keys.map(key => <div>
+      <dt class="mono muted">{key}</dt>
+      <dd>{data[key].value}{data[key].note && <span class="muted"> — {data[key].note}</span>}</dd>
+    </div>)}</dl>
+    <p class="meta muted updated">last updated · <time datetime={data.updated}>{dateLabel(data.updated, true)}</time></p>
+  </div>
+</section>

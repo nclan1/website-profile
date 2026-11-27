@@ -1,0 +1,13 @@
+// Cloudflare Workers config: serves the static files that `npm run build` writes to ./dist.
+// There is no server code; Cloudflare just hosts the files.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chanrithya",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // /photos → photos.html, and unknown paths get dist/404.html with a 404 status.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

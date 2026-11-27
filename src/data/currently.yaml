@@ -1,0 +1,9 @@
+# The "currently" block on the home page.
+# Change any line, then set `updated` to today's date.
+# `note` is optional; it shows after an em dash in grey.
+
+updated: 2026-11-12
+wearing: { value: "Amouage Reflection Man", note: "for the office" }
+learning: { value: "Superstition, Stevie Wonder", note: "on guitar" }
+reading: { value: "[BOOK TITLE]", note: "[AUTHOR]" }
+building: { value: "this site", note: "" }

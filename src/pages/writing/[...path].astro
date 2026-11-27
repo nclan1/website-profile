@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { posts, dateLabel } from '../../lib/content';
+export function getStaticPaths() {
+  if (!posts.length) return [];
+  return [{ params: { path: undefined }, props: { post: null } },
+    ...posts.map(post => ({ params: { path: post.id }, props: { post } }))];
+}
+interface Props { post: CollectionEntry<'writing'> | null }
+const { post } = Astro.props;
+const rendered = post ? await render(post) : null;
+const Content = rendered?.Content;
+---
+<Base title={post?.data.title ?? 'Writing'} description={post?.data.description} narrow>
+  <div class="page-heading reveal"><h1>{post?.data.title ?? 'Writing'}</h1>
+    {post && <time class="meta muted" datetime={post.data.date}>{dateLabel(post.data.date, true)}</time>}
+  </div>
+  {post && Content ? <article class="prose"><Content /></article> : <ul class="post-list">
+    {posts.map(entry => <li><a href={`/writing/${entry.id}`}>{entry.data.title}</a><time class="meta muted" datetime={entry.data.date}>{dateLabel(entry.data.date, true)}</time></li>)}
+  </ul>}
+  <p class="back-home mono"><a href={post ? '/writing' : '/'}>← {post ? 'writing' : 'home'}</a></p>
+</Base>

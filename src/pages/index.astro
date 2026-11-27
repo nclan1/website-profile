@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Currently from '../components/Currently.astro';
+import Interests from '../components/Interests.astro';
+import { site, photos, dateLabel } from '../lib/content';
+const featured = photos.filter(photo => photo.featured).slice(0, 3);
+---
+<Base>
+  <section class="section intro reveal" aria-label="Introduction">
+    <div>
+      <h1 class="mono muted kicker">hi —<span class="sr-only"> I'm Nolan Ngim</span></h1>
+      <p class="intro-text">{site.intro}</p>
+      <p class="mono muted school">{site.school}</p>
+    </div>
+    <figure class="portrait">
+      <Photo file={site.portrait.file} alt={site.portrait.alt} width={160} height={200} sizes="160px" eager />
+      <figcaption class="meta muted">{site.portrait.place} · {dateLabel(site.portrait.date)}</figcaption>
+    </figure>
+  </section>
+  <Currently />
+  <Interests />
+  <section class="section split photo-teaser reveal" style="--order: 3" aria-labelledby="photos-label">
+    <div><h2 id="photos-label" class="mono">photos</h2><a class="mono muted all-photos" href="/photos">all {photos.length} →</a></div>
+    <div class="teaser-grid">{featured.map(photo => <a href="/photos" aria-label={`Photos: ${photo.alt}`}>
+      <Photo file={photo.file} alt={photo.alt} width={240} height={180} sizes="(max-width: 600px) calc((100vw - 64px) / 3), 240px" />
+    </a>)}</div>
+  </section>
+</Base>

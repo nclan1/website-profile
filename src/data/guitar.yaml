@@ -1,0 +1,14 @@
+# The guitar row on the home page.
+
+song: "Superstition"
+artist: "Stevie Wonder"
+since: 2026-10             # yyyy-mm, shown as "since oct 2026"
+steps:                     # done: true fills the square
+  - { label: "intro riff", done: true }
+  - { label: "verse", done: false }
+  - { label: "full song", done: false }
+photo: guitar/guitar.jpg   # in src/content/photos/
+photoAlt: "[DESCRIBE THE PHOTO]"
+# Later: a short video you recorded. Put the file in public/clips/ and write its path,
+# e.g. clip: /clips/superstition.mp4. It replaces the photo (the photo becomes its poster).
+clip: null

@@ -1,0 +1,27 @@
+# Hikes, any order. The home page shows the 3 most recent and a total for the current year.
+# Trail names and stats only: no GPS, maps, routes, start times or other people's names.
+# (Any other field makes the build fail on purpose.)
+#
+# - trail: "Mount Monadnock"
+#   date: 2026-10-18        # yyyy-mm-dd
+#   miles: 6.4
+#   elevationFt: 2100
+#   photo: hikes/file.jpg   # optional, in src/content/photos/ (not shown on the site yet)
+
+# SAMPLE entries so the table shows up. Replace them with your real hikes.
+- trail: "[TRAIL NAME]"
+  date: 2026-10-18
+  miles: 6.4
+  elevationFt: 2100
+- trail: "[TRAIL NAME]"
+  date: 2026-10-04
+  miles: 4.8
+  elevationFt: 1500
+- trail: "[TRAIL NAME]"
+  date: 2026-09-20
+  miles: 8.2
+  elevationFt: 3200
+- trail: "[TRAIL NAME]"
+  date: 2026-08-30
+  miles: 5.1
+  elevationFt: 1700

@@ -1,0 +1,29 @@
+:root, [data-theme='light'] {
+  color-scheme: light;
+  --bg: #E9E7E3;
+  --fg: #1A1A19;
+  --mut: #55534F;
+  --line: #C4C1BA;
+  --ph: #D7D4CE;
+  --acc: #FF4F00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #161615;
+    --fg: #ECEAE6;
+    --mut: #A29F98;
+    --line: #34332F;
+    --ph: #262523;
+    --acc: #FF5A1F;
+  }
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #161615;
+  --fg: #ECEAE6;
+  --mut: #A29F98;
+  --line: #34332F;
+  --ph: #262523;
+  --acc: #FF5A1F;
+}
